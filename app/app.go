@@ -63,12 +63,14 @@ import (
 	"github.com/persistenceOne/persistenceCore/v17/app/constants"
 	"github.com/persistenceOne/persistenceCore/v17/app/keepers"
 	"github.com/persistenceOne/persistenceCore/v17/app/upgrades"
+	v1610 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/v16.1.0"
+	v1620 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/v16.2.0"
 	v1700rc0 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/testnet/v17.0.0-rc0"
 )
 
 var (
 	DefaultNodeHome string
-	Upgrades        = []upgrades.Upgrade{v1700rc0.Upgrade}
+	Upgrades        = []upgrades.Upgrade{v1610.Upgrade, v1620.Upgrade, v1700rc0.Upgrade}
 )
 
 var (
