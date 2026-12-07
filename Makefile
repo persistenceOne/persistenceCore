@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 
-BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
-COMMIT := $(shell git log -1 --format='%H')
+BRANCH = $(shell git rev-parse --abbrev-ref HEAD)
+COMMIT = $(shell git log -1 --format='%H')
 
 # don't override user values
 ifeq (,$(VERSION))
@@ -207,7 +207,7 @@ release-build-platform:
 	@mkdir -p release/
 	-@$(DOCKER) rm -f release-$(PLATFORM)
 	$(MAKE) docker-build PROCESS="persistencecore" DOCKER_FILE="Dockerfile.release" \
-		DOCKER_BUILD_ARGS="--platform linux/$(PLATFORM) --no-cache --load" \
+		DOCKER_BUILD_ARGS="--platform linux/$(PLATFORM) --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --no-cache --load" \
 		DOCKER_TAG_NAME="release-$(PLATFORM)"
 	$(DOCKER) images
 	$(DOCKER) create -ti --name release-$(PLATFORM) $(DOCKER_IMAGE_NAME):release-$(PLATFORM)
