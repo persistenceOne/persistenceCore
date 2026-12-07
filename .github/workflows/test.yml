@@ -1,0 +1,43 @@
+name: Unit-Test
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  release:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-test-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.26.11"
+      - name: Unit tests
+        run: make test-unit
+        env:
+          TEST_ARGS: "-timeout 10m -coverprofile=coverage.out -covermode=atomic"
+      - name: Report coverage
+        run: |
+          go tool cover -func=coverage.out > coverage.txt
+          tail -1 coverage.txt >> "$GITHUB_STEP_SUMMARY"
+          awk '/^total:/ { if (($NF + 0) < 30) print "::warning::Go statement coverage is below the 30% target (" $NF ")" }' coverage.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-coverage
+          path: |
+            coverage.out
+            coverage.txt
+          if-no-files-found: error

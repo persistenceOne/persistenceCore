@@ -5,7 +5,7 @@ COMMIT = $(shell git log -1 --format='%H')
 
 # don't override user values
 ifeq (,$(VERSION))
-  VERSION := $(shell git describe --tags --exact-match)
+  VERSION := $(shell git describe --tags --exact-match 2>/dev/null)
   # if VERSION is empty, then populate it with branch's name and raw commit hash
   ifeq (,$(VERSION))
     VERSION := $(BRANCH)-$(COMMIT)
@@ -256,7 +256,14 @@ endif
 ###############################################################################
 ###                                   testing                               ###
 ###############################################################################
-test: ictest-all
+.PHONY: test test-unit
+test: test-unit ictest-all
+
+TEST_TARGET ?= ./...
+TEST_ARGS ?= -timeout 12m -v
+
+test-unit:
+	@VERSION=$(VERSION) go test -mod=readonly -tags='ledger test_ledger_mock norace' $(TEST_TARGET) $(TEST_ARGS)
 
 # TODO: add runsim and benchmarking
 
