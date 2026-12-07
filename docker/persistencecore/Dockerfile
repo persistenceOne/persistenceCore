@@ -31,7 +31,7 @@ RUN LEDGER_ENABLED=true BUILD_TAGS="muslc linkstatic" LDFLAGS='-linkmode externa
 RUN echo "Ensuring binary is statically linked ..." \
   && (file /usr/local/app/bin/persistenceCore | grep "statically linked")
 
-FROM alpine:3.23 AS runtime
+FROM alpine:3.25 AS runtime
 
 COPY --from=go-builder /usr/local/app/bin/persistenceCore /usr/bin/persistenceCore
 
