@@ -39,19 +39,19 @@ jobs:
           docker save -o "$TAR_PATH" persistence:local
 
       - name: Publish Tarball as Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: persistence-docker-image
           path: ${{ env.TAR_PATH }}
 
       - name: Setup Go with cache
-        uses: magnetikonline/action-golang-cache@v5
+        uses: magnetikonline/action-golang-cache@v4
         with:
           go-version: 1.26.11
         id: go
 
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Download dependencies for interchaintest
         run: |
@@ -75,7 +75,7 @@ jobs:
     steps:
       # Load the docker image tarball from github actions artifacts and run tests (one runner per test due to matrix)
       - name: Download Tarball Artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v4
         with:
           name: persistence-docker-image
 
@@ -93,13 +93,13 @@ jobs:
           echo "Found image ID: $IMAGE_ID — tagging as persistence:local"
           docker tag "$IMAGE_ID" persistence:local
       - name: Setup Go with cache
-        uses: magnetikonline/action-golang-cache@v5
+        uses: magnetikonline/action-golang-cache@v4
         with:
           go-version: 1.26.11
         id: go
 
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: run test
         run: make ${{ matrix.test }}

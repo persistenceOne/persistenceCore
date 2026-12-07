@@ -58,19 +58,20 @@ import (
 	authtx "github.com/cosmos/cosmos-sdk/x/auth/tx"
 	txmodule "github.com/cosmos/cosmos-sdk/x/auth/tx/config"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
+	paramstypes "github.com/cosmos/cosmos-sdk/x/params/types"
 	"github.com/spf13/cast"
 
-	"github.com/persistenceOne/persistenceCore/v17/app/constants"
-	"github.com/persistenceOne/persistenceCore/v17/app/keepers"
-	"github.com/persistenceOne/persistenceCore/v17/app/upgrades"
-	v1610 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/v16.1.0"
-	v1620 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/v16.2.0"
-	v1700rc0 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/testnet/v17.0.0-rc0"
+	"github.com/persistenceOne/persistenceCore/v16/app/constants"
+	"github.com/persistenceOne/persistenceCore/v16/app/keepers"
+	"github.com/persistenceOne/persistenceCore/v16/app/upgrades"
+	v1600 "github.com/persistenceOne/persistenceCore/v16/app/upgrades/v16.0.0"
+	v1610 "github.com/persistenceOne/persistenceCore/v16/app/upgrades/v16.1.0"
+	v1620 "github.com/persistenceOne/persistenceCore/v16/app/upgrades/v16.2.0"
 )
 
 var (
 	DefaultNodeHome string
-	Upgrades        = []upgrades.Upgrade{v1610.Upgrade, v1620.Upgrade, v1700rc0.Upgrade}
+	Upgrades        = []upgrades.Upgrade{v1600.Upgrade, v1610.Upgrade, v1620.Upgrade}
 )
 
 var (
@@ -389,6 +390,11 @@ func (app *Application) ModuleAccountAddrs() map[string]bool {
 	}
 
 	return modAccAddrs
+}
+
+func (app *Application) GetSubspace(moduleName string) paramstypes.Subspace {
+	subspace, _ := app.ParamsKeeper.GetSubspace(moduleName)
+	return subspace
 }
 
 func (app *Application) ModuleManager() *module.Manager {

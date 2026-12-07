@@ -3,7 +3,7 @@ package v16_1_0
 import (
 	store "cosmossdk.io/store/types"
 
-	"github.com/persistenceOne/persistenceCore/v17/app/upgrades"
+	"github.com/persistenceOne/persistenceCore/v16/app/upgrades"
 )
 
 const (

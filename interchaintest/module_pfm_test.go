@@ -19,7 +19,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 
-	"github.com/persistenceOne/persistenceCore/v17/interchaintest/helpers"
+	"github.com/persistenceOne/persistenceCore/v16/interchaintest/helpers"
 )
 
 type PacketMetadata struct {
@@ -48,7 +48,7 @@ func TestPacketForwardMiddleware(t *testing.T) {
 		rep                                    = testreporter.NewNopReporter()
 		eRep                                   = rep.RelayerExecReporter(t)
 		chainIdA, chainIdB, chainIdC, chainIdD = "chain-1", "chain-2", "chain-3", "chain-4"
-		waitBlocks                             = 5
+		waitBlocks                             = 3
 	)
 
 	vals := 1

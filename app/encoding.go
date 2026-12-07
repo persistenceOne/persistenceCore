@@ -10,19 +10,16 @@ import (
 	codectypes "github.com/cosmos/cosmos-sdk/codec/types"
 	"github.com/cosmos/cosmos-sdk/std"
 	"github.com/cosmos/cosmos-sdk/types/module"
-	crisistypes "github.com/cosmos/cosmos-sdk/x/crisis/types"
 	grouptypes "github.com/cosmos/cosmos-sdk/x/group"
-	paramstypes "github.com/cosmos/cosmos-sdk/x/params/types/proposal"
-	interchainquerytypes "github.com/persistenceOne/persistence-sdk/v7/x/interchainquery/types"
-	liquidstakeibctypes "github.com/persistenceOne/persistence-sdk/v7/x/liquidstakeibc/types"
-	lscosmostypes "github.com/persistenceOne/persistence-sdk/v7/x/lscosmos/types"
-	"github.com/persistenceOne/persistence-sdk/v7/x/lsm/distribution"
-	"github.com/persistenceOne/persistence-sdk/v7/x/lsm/staking"
-	oracletypes "github.com/persistenceOne/persistence-sdk/v7/x/oracle/types"
-	pobtypes "github.com/persistenceOne/persistence-sdk/v7/x/pob/types"
-	ratesynctypes "github.com/persistenceOne/persistence-sdk/v7/x/ratesync/types"
+	interchainquerytypes "github.com/persistenceOne/persistence-sdk/v6/x/interchainquery/types"
+	"github.com/persistenceOne/persistence-sdk/v6/x/lsm/distribution"
+	"github.com/persistenceOne/persistence-sdk/v6/x/lsm/staking"
+	oracletypes "github.com/persistenceOne/persistence-sdk/v6/x/oracle/types"
+	liquidstakeibctypes "github.com/persistenceOne/pstake-native/v6/x/liquidstakeibc/types"
+	lscosmostypes "github.com/persistenceOne/pstake-native/v6/x/lscosmos/types"
+	ratesynctypes "github.com/persistenceOne/pstake-native/v6/x/ratesync/types"
 
-	"github.com/persistenceOne/persistenceCore/v17/app/params"
+	"github.com/persistenceOne/persistenceCore/v16/app/params"
 )
 
 // MakeEncodingConfig creates an EncodingConfig for testing
@@ -71,15 +68,6 @@ func AppendModuleInterfaces(interfaceRegistry codectypes.InterfaceRegistry, mbm 
 
 	// cosmos-sdk-lsm distribution msgs
 	distribution.RegisterInterfaces(interfaceRegistry)
-
-	// skip-pob - testnet
-	pobtypes.RegisterInterfaces(interfaceRegistry)
-
-	// params types proposals
-	paramstypes.RegisterInterfaces(interfaceRegistry)
-
-	//crisis types
-	crisistypes.RegisterInterfaces(interfaceRegistry)
 }
 
 func AppendModuleLegacyCodecs(amino *codec.LegacyAmino, mbm module.BasicManager) {
@@ -110,12 +98,4 @@ func AppendModuleLegacyCodecs(amino *codec.LegacyAmino, mbm module.BasicManager)
 	// cosmos-sdk-lsm distribution msgs
 	distribution.RegisterLegacyAminoCodec(amino)
 
-	// skip-pob - testnet
-	pobtypes.RegisterLegacyAminoCodec(amino)
-
-	// params types proposals
-	paramstypes.RegisterLegacyAminoCodec(amino)
-
-	//crisis types
-	crisistypes.RegisterLegacyAminoCodec(amino)
 }

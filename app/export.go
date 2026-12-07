@@ -1,10 +1,10 @@
 package app
 
 import (
+	storetypes "cosmossdk.io/store/types"
 	"fmt"
 	stdlog "log"
 
-	storetypes "cosmossdk.io/store/types"
 	tmproto "github.com/cometbft/cometbft/proto/tendermint/types"
 	"github.com/cosmos/cosmos-sdk/codec"
 	servertypes "github.com/cosmos/cosmos-sdk/server/types"
@@ -44,6 +44,8 @@ func (app *Application) ExportAppStateAndValidators(forZeroHeight bool, jailWhit
 }
 
 func (app *Application) prepForZeroHeightGenesis(context sdk.Context, jailWhiteList []string) {
+	/* Just to be safe, assert the invariants on current state. */
+	app.CrisisKeeper.AssertInvariants(context)
 
 	/* Handle fee distribution state. */
 

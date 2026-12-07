@@ -16,9 +16,9 @@ import (
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	"github.com/stretchr/testify/require"
 
-	"github.com/persistenceOne/persistenceCore/v17/app"
-	"github.com/persistenceOne/persistenceCore/v17/app/constants"
-	v1610 "github.com/persistenceOne/persistenceCore/v17/app/upgrades/v16.1.0"
+	"github.com/persistenceOne/persistenceCore/v16/app"
+	"github.com/persistenceOne/persistenceCore/v16/app/constants"
+	v1610 "github.com/persistenceOne/persistenceCore/v16/app/upgrades/v16.1.0"
 )
 
 func TestUpgrade(t *testing.T) {

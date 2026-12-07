@@ -6,7 +6,7 @@ import (
 	upgradetypes "cosmossdk.io/x/upgrade/types"
 	"github.com/cosmos/cosmos-sdk/types/module"
 
-	"github.com/persistenceOne/persistenceCore/v17/app/upgrades"
+	"github.com/persistenceOne/persistenceCore/v16/app/upgrades"
 )
 
 var Upgrade = upgrades.Upgrade{
