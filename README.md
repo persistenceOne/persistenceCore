@@ -34,31 +34,21 @@ chains.
 
 ## Installation Steps
 
-> Prerequisite: Go 1.24+ required. [ref](https://golang.org/doc/install)
+For core-1, use the **v16.2.0** release tag. Operators already running the official v16.2.0-rc.2 binary have completed this upgrade and do not need to reinstall.
 
-> Prerequisite: git. [ref](https://github.com/git/git)
+The module requires Go 1.25.0 or later and specifies [Go 1.26.11](https://go.dev/dl/), the toolchain used for the Linux release builds. Install Git, GNU Make and a C toolchain before building.
 
-> Optional requirement: GNU make. [ref](https://www.gnu.org/software/make/manual/html_node/index.html)
+### Build from source
 
-* Clone git repository
-
-```shell
+```sh
 git clone https://github.com/persistenceOne/persistenceCore.git
-```
-
-* Checkout release tag
-
-```shell
 cd persistenceCore
-git fetch --tags
-git checkout [vX.X.X]
+git checkout --detach v16.2.0
+make build
+./bin/persistenceCore version
 ```
 
-* Install
-
-```shell
-make all
-```
+The version command should print `v16.2.0`. To install the command in your Go binary directory, run `make install` and ensure that directory is on your `PATH`.
 
 ### Generate keys
 

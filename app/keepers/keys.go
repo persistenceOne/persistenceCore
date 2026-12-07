@@ -10,10 +10,12 @@ import (
 	authzkeeper "github.com/cosmos/cosmos-sdk/x/authz/keeper"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	consensusparamstypes "github.com/cosmos/cosmos-sdk/x/consensus/types"
+	crisistypes "github.com/cosmos/cosmos-sdk/x/crisis/types"
 	distributiontypes "github.com/cosmos/cosmos-sdk/x/distribution/types"
 	epochstypes "github.com/cosmos/cosmos-sdk/x/epochs/types"
 	govtypes "github.com/cosmos/cosmos-sdk/x/gov/types"
 	minttypes "github.com/cosmos/cosmos-sdk/x/mint/types"
+	paramstypes "github.com/cosmos/cosmos-sdk/x/params/types"
 	protocolpooltypes "github.com/cosmos/cosmos-sdk/x/protocolpool/types"
 	slashingtypes "github.com/cosmos/cosmos-sdk/x/slashing/types"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
@@ -24,8 +26,8 @@ import (
 	icahosttypes "github.com/cosmos/ibc-go/v10/modules/apps/27-interchain-accounts/host/types"
 	ibctransfertypes "github.com/cosmos/ibc-go/v10/modules/apps/transfer/types"
 	ibcexported "github.com/cosmos/ibc-go/v10/modules/core/exported"
-	halvingtypes "github.com/persistenceOne/persistenceCore/v17/x/halving/types"
-	liquidstaketypes "github.com/persistenceOne/persistenceCore/v17/x/liquidstake/types"
+	"github.com/persistenceOne/persistence-sdk/v6/x/halving"
+	liquidstaketypes "github.com/persistenceOne/pstake-native/v6/x/liquidstake/types"
 )
 
 func (appKeepers *AppKeepers) GenerateKeys() {
@@ -36,12 +38,13 @@ func (appKeepers *AppKeepers) GenerateKeys() {
 		authzkeeper.StoreKey,
 		banktypes.StoreKey,
 		consensusparamstypes.StoreKey,
+		crisistypes.StoreKey,
 		distributiontypes.StoreKey,
 		epochstypes.StoreKey,
 		evidencetypes.StoreKey,
 		feegrant.StoreKey,
 		govtypes.StoreKey,
-		halvingtypes.StoreKey,
+		halving.StoreKey,
 		ibcexported.StoreKey,
 		ibchookstypes.StoreKey,
 		ibctransfertypes.StoreKey,
@@ -50,6 +53,7 @@ func (appKeepers *AppKeepers) GenerateKeys() {
 		liquidtypes.StoreKey,
 		liquidstaketypes.StoreKey,
 		minttypes.StoreKey,
+		paramstypes.StoreKey,
 		packetforwardtypes.StoreKey,
 		slashingtypes.StoreKey,
 		stakingtypes.StoreKey,
@@ -59,7 +63,7 @@ func (appKeepers *AppKeepers) GenerateKeys() {
 	)
 
 	// Define transient store keys
-	appKeepers.tkeys = storetypes.NewTransientStoreKeys()
+	appKeepers.tkeys = storetypes.NewTransientStoreKeys(paramstypes.TStoreKey)
 
 	// MemKeys are for information that is stored only in RAM.
 }

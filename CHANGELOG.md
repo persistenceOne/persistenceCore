@@ -1,6 +1,16 @@
 # CHANGELOG
 
-## [Unreleased]
+## [v16.2.0] - 2026-12-01
+
+- Activated the core-1 security upgrade at height 30,413,300 (proposal #156). The handler preserves module versions and requires no store migration.
+- Use public wasmd v0.60.11, wasmvm v2.3.7 and CometBFT v0.38.27. Keep Cosmos SDK v0.53.6 via a module replacement to match the deployed chain.
+- Operators already running v16.2.0-rc.2 have completed the upgrade. No new upgrade height is scheduled.
+
+## [v16.1.0] - 2026-09-24
+
+- Activated the CosmWasm security upgrade at core-1 height 29,376,200 (proposal #155).
+
+## Historical changes for the Cosmos SDK 0.47 upgrade
 
 ### Overview
 

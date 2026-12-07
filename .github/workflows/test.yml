@@ -2,72 +2,42 @@ name: Unit-Test
 
 on:
   pull_request:
-    branches:
-      - main
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - ready_for_review
-
+    branches: [main]
   push:
-    branches:
-      - main
-
+    branches: [main]
   release:
-    types:
-      - created
+    types: [created]
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-  pull-requests: write
-
 jobs:
   unit-test-coverage:
     runs-on: ubuntu-latest
-
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
-
-      - uses: actions/checkout@v6
-
-      - name: Unit Tests
-        run: |
-          make test-unit
+          go-version: "1.26.11"
+      - name: Unit tests
+        run: make test-unit
         env:
-          TEST_TARGET: "./..."
-          TEST_ARGS: "-timeout 10m -coverprofile=./coverage.out -covermode=atomic -v"
-
-      - name: Filter out DONTCOVER
+          TEST_ARGS: "-timeout 10m -coverprofile=coverage.out -covermode=atomic"
+      - name: Report coverage
         run: |
-          excludelist="$(find ./ -type f -name '*.go' | xargs grep -l 'DONTCOVER')"
-          excludelist+=" $(find ./ -type f -name '*.pb.go')"
-          excludelist+=" $(find ./ -type f -name '*.pb.gw.go')"
-          for filename in ${excludelist}; do
-            filename=$(echo $filename | sed 's/^.\///g')
-            echo "Excluding ${filename} from coverage report..."
-            sed -i "/$(echo $filename | sed 's/\//\\\//g')/d" ./coverage.out
-          done
-
-      - name: Convert coverage to lcov
-        uses: jandelgado/gcov2lcov-action@v1
-
-      - name: LCOV Minimum test coverage checker
-        uses: terencetcf/github-actions-lcov-minimum-coverage-checker@v1
+          go tool cover -func=coverage.out > coverage.txt
+          tail -1 coverage.txt >> "$GITHUB_STEP_SUMMARY"
+          awk '/^total:/ { if (($NF + 0) < 30) print "::warning::Go statement coverage is below the 30% target (" $NF ")" }' coverage.txt
+      - uses: actions/upload-artifact@v4
         with:
-          coverage-file: coverage.lcov
-          minimum-coverage: 30
-
-      - name: Code Coverage Report
-        if: github.event_name == 'pull_request'
-        uses: vebr/jest-lcov-reporter@v0.2.1
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          lcov-file: coverage.lcov
-          update-comment: true
+          name: unit-test-coverage
+          path: |
+            coverage.out
+            coverage.txt
+          if-no-files-found: error

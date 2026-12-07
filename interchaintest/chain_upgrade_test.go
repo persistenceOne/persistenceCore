@@ -21,7 +21,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap/zaptest"
 
-	"github.com/persistenceOne/persistenceCore/v17/interchaintest/helpers"
+	"github.com/persistenceOne/persistenceCore/v16/interchaintest/helpers"
 )
 
 const (
@@ -32,8 +32,8 @@ const (
 func TestPersistenceUpgradeBasic(t *testing.T) {
 	var (
 		chainName            = "persistence"
-		initialVersion       = "v16.0.0-rc0"
-		upgradeName          = "v17.0.0-rc0"
+		initialVersion       = "v16.1.0"
+		upgradeName          = "v16.2.0"
 		upgradeRepo          = PersistenceCoreImage.Repository
 		upgradeBranchVersion = PersistenceCoreImage.Version
 	)
@@ -183,8 +183,14 @@ func CosmosChainUpgradeTest(
 	height, err = chain.Height(ctx)
 	require.NoError(t, err, "error fetching height after chain should have halted")
 
-	// make sure that chain is halted
-	require.Equal(t, haltHeight, height, "height is not equal to halt height")
+	// CometBFT stores block H before FinalizeBlock calls the upgrade PreBlocker.
+	// Status reports H, while the application has only committed through H-1.
+	require.Equal(t, haltHeight, height, "consensus block height is not the upgrade height")
+	for _, node := range chain.Nodes() {
+		info, err := node.Client.ABCIInfo(ctx)
+		require.NoError(t, err, "error querying application height at upgrade halt")
+		require.Equal(t, haltHeight-1, info.Response.LastBlockHeight, "application committed beyond the pre-upgrade height")
+	}
 
 	// bring down nodes to prepare for upgrade
 	t.Log("stopping node(s)")

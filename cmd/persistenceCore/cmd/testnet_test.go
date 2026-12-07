@@ -21,16 +21,19 @@ import (
 	"github.com/spf13/viper"
 	"github.com/stretchr/testify/require"
 
-	"github.com/persistenceOne/persistenceCore/v17/app"
+	"github.com/persistenceOne/persistenceCore/v16/app"
+	"github.com/persistenceOne/persistenceCore/v16/app/constants"
 )
 
 func TestTestnetCmd(t *testing.T) {
+	constants.SetConfig()
 	home := t.TempDir()
 	encodingConfig := moduletestutil.MakeTestEncodingConfig(staking.AppModuleBasic{}, auth.AppModuleBasic{})
 	logger := log.NewNopLogger()
 	cfg, err := genutiltest.CreateDefaultCometConfig(home)
 	require.NoError(t, err)
 	tempApp := app.NewApplication(log.NewNopLogger(), dbm.NewMemDB(), nil, true, simtestutil.NewAppOptionsWithFlagHome(t.TempDir()), []wasm.Option{})
+	t.Cleanup(func() { require.NoError(t, tempApp.Close()) })
 
 	err = genutiltest.ExecInitCmd(tempApp.ModuleBasicManager, home, encodingConfig.Codec)
 	require.NoError(t, err)

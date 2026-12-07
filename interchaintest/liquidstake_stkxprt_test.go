@@ -2,11 +2,8 @@ package interchaintest
 
 import (
 	"context"
-	"encoding/json"
-	"strconv"
-	"testing"
-
 	"cosmossdk.io/math"
+	"encoding/json"
 	codectypes "github.com/cosmos/cosmos-sdk/codec/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
@@ -16,9 +13,11 @@ import (
 	"github.com/cosmos/interchaintest/v10/chain/cosmos"
 	"github.com/cosmos/interchaintest/v10/ibc"
 	"github.com/cosmos/interchaintest/v10/testutil"
-	"github.com/persistenceOne/persistenceCore/v17/interchaintest/helpers"
-	liquidstaketypes "github.com/persistenceOne/persistenceCore/v17/x/liquidstake/types"
+	"github.com/persistenceOne/persistenceCore/v16/interchaintest/helpers"
+	liquidstaketypes "github.com/persistenceOne/pstake-native/v6/x/liquidstake/types"
 	"github.com/stretchr/testify/require"
+	"strconv"
+	"testing"
 )
 
 // TestLiquidStakeStkXPRT runs the flow of liquid XPRT staking using

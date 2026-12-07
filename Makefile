@@ -1,11 +1,11 @@
 #!/usr/bin/make -f
 
-BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
-COMMIT := $(shell git log -1 --format='%H')
+BRANCH = $(shell git rev-parse --abbrev-ref HEAD)
+COMMIT = $(shell git log -1 --format='%H')
 
 # don't override user values
 ifeq (,$(VERSION))
-  VERSION := $(shell git describe --tags --exact-match)
+  VERSION := $(shell git describe --tags --exact-match 2>/dev/null)
   # if VERSION is empty, then populate it with branch's name and raw commit hash
   ifeq (,$(VERSION))
     VERSION := $(BRANCH)-$(COMMIT)
@@ -101,6 +101,8 @@ endif
 
 # Docker variables
 DOCKER := $(shell which docker)
+
+include sims.mk
 
 ###############################################################################
 ###                                  Build                                  ###
@@ -205,7 +207,7 @@ release-build-platform:
 	@mkdir -p release/
 	-@$(DOCKER) rm -f release-$(PLATFORM)
 	$(MAKE) docker-build PROCESS="persistencecore" DOCKER_FILE="Dockerfile.release" \
-		DOCKER_BUILD_ARGS="--platform linux/$(PLATFORM) --no-cache --load" \
+		DOCKER_BUILD_ARGS="--platform linux/$(PLATFORM) --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) --no-cache --load" \
 		DOCKER_TAG_NAME="release-$(PLATFORM)"
 	$(DOCKER) images
 	$(DOCKER) create -ti --name release-$(PLATFORM) $(DOCKER_IMAGE_NAME):release-$(PLATFORM)
@@ -246,7 +248,7 @@ local-image:
 ifeq (,$(shell which heighliner))
 	echo 'heighliner' binary not found. Consider running `make get-heighliner`
 else
-	heighliner build -c persistence --go-version 1.24 --local -f ./chains.yaml
+	heighliner build -c persistence --go-version 1.23 --local -f ./chains.yaml
 endif
 
 .PHONY: get-heighliner local-image
@@ -254,6 +256,7 @@ endif
 ###############################################################################
 ###                                   testing                               ###
 ###############################################################################
+.PHONY: test test-unit
 test: test-unit ictest-all
 
 TEST_TARGET ?= ./...
@@ -317,28 +320,9 @@ rm-testcache:
 ###                                Protobuf                                 ###
 ###############################################################################
 
-protoVer=0.16.0
+protoVer=0.14.0
 protoImageName=ghcr.io/cosmos/proto-builder:$(protoVer)
 protoImage=$(DOCKER) run --rm -v $(CURDIR):/workspace --workdir /workspace $(protoImageName)
-
-proto-all: proto-format proto-lint proto-gen
-
-proto-gen:
-	@echo "Generating Protobuf files"
-	@$(protoImage) sh ./proto/scripts/protocgen.sh
-
-proto-format:
-	@$(protoImage) find ./ -name "*.proto" -exec clang-format -i {} \;
-
-proto-lint:
-	@$(protoImage) buf lint --error-format=json
-
-proto-check-breaking:
-	@$(protoImage) buf breaking --against $(HTTPS_GIT)#branch=main
-
-proto-update-deps:
-	@echo "Updating Protobuf dependencies"
-	$(DOCKER) run --rm -v $(CURDIR)/proto:/workspace --workdir /workspace $(protoImageName) buf mod update
 
 proto-swagger-gen:
 	@echo "Generating Protobuf Swagger"
@@ -352,4 +336,4 @@ proto-clean:
 	rm -rf tmp-swagger-gen/
 	rm -rf tmp_deps/
 
-.PHONY: proto-swagger-gen proto-clean  proto-all proto-gen proto-format proto-lint proto-check-breaking proto-update-deps
+.PHONY: proto-swagger-gen proto-clean
