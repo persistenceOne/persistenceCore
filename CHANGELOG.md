@@ -10,7 +10,7 @@
 
 - Activated the CosmWasm security upgrade at core-1 height 29,376,200 (proposal #155).
 
-## [Unreleased]
+## Historical changes for the Cosmos SDK 0.47 upgrade
 
 ### Overview
 
