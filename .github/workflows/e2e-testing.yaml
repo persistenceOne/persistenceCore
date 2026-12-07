@@ -32,7 +32,7 @@ jobs:
   build-docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build local test image
         run: |
           docker build -f docker/persistencecore/Dockerfile --build-arg VERSION=local --build-arg COMMIT="$GITHUB_SHA" -t persistence:local .
@@ -51,7 +51,7 @@ jobs:
         id: go
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download dependencies for interchaintest
         run: |
@@ -99,7 +99,7 @@ jobs:
         id: go
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: run test
         run: make ${{ matrix.test }}
