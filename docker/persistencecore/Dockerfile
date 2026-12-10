@@ -1,4 +1,4 @@
-FROM golang:1.26.11-alpine3.23 AS go-builder
+FROM golang:1.27.0-alpine3.23 AS go-builder
 
 # Set up dependencies
 ENV PACKAGES curl make git libusb-dev libc-dev bash gcc linux-headers eudev-dev python3
